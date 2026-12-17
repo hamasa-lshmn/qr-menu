@@ -4,19 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>المنيو</title>
-  <meta name="theme-color" content="#171310" />
+  <meta name="theme-color" content="#14110f" />
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="net" class="net-banner" hidden>مفيش نت دلوقتي — المنيو اللي فتحته شغال عادي، والأوردر هيتبعت لما النت يرجع.</div>
   <div id="view" class="shell"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="sheet-root"></div>
   <script src="qrcode.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script>
+    (function () {
+      var net = document.getElementById('net');
+      function paint() { net.hidden = navigator.onLine !== false; }
+      window.addEventListener('online', paint);
+      window.addEventListener('offline', paint);
+      paint();
+    })();
+  </script>
 </body>
 </html>
