@@ -493,8 +493,11 @@ a { color: inherit; }
   margin: 0 0 12px;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
+.card h2 input[type="text"] { min-width: 0; }
+.card h2 .link-danger { flex: 0 0 auto; white-space: nowrap; }
 .card h2 .idx {
   font-size: 11px;
   color: var(--terra);
